@@ -15,17 +15,8 @@ int main(int argc, char* argv[])
     // Convert the command-line arguments into a more easily usable form
     const std::vector<std::string> cmdLineArgs{argv, argv + argc};
 
-    // Options that might be set by the command-line arguments
-    ProgramSettings settings;
-
     // Process command line arguments
-    const bool cmdLineStatus{processCommandLine(cmdLineArgs, settings)};
-
-    // Any failure in the argument processing means we can't continue
-    // Use a non-zero return value to indicate failure
-    if (!cmdLineStatus) {
-        return 1;
-    }
+    ProgramSettings settings{processCommandLine(cmdLineArgs)};
 
     // Handle help, if requested
     if (settings.helpRequested) {
@@ -41,7 +32,7 @@ int main(int argc, char* argv[])
             << "  -o FILE          Write processed text to FILE\n"
             << "                   Stdout will be used if not supplied\n\n"
             << "  --multi-cipher N Specify the number of ciphers to be used in sequence\n"
-            << "                   N should be a positive integer - defaults to 1"
+            << "                   N should be a positive integer - defaults to 1\n\n"
             << "  -c CIPHER        Specify the cipher to be used to perform the encryption/decryption\n"
             << "                   CIPHER can be caesar, playfair, or vigenere - caesar is the default\n\n"
             << "  -k KEY           Specify the cipher KEY\n"
